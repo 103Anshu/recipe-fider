@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder - Discover Delicious Recipes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="app-title">🍳 Recipe Finder</h1>
+            <p class="app-subtitle">Search for delicious recipes and cook amazing dishes</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search recipes... (e.g., pizza, pasta, salad)" aria-label="Search for recipes">
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+
+            <!-- Loading Spinner (initially hidden) -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Searching for recipes...</p>
+            </div>
+        </section>
+
+        <!-- Error Message Section (initially hidden) -->
+        <div id="errorContainer" class="error-container" style="display: none;">
+            <p id="errorMessage" class="error-text"></p>
+        </div>
+
+        <!-- Recipes Grid -->
+        <section class="recipes-grid" id="recipesGrid">
+            <!-- Recipe cards will be inserted here dynamically -->
+        </section>
+
+        <!-- No Results Message (initially hidden) -->
+        <div id="noResultsMessage" class="no-results" style="display: none;">
+            <p>🔍 No recipes found. Try searching for something else!</p>
+        </div>
+    </div>
+
+    <!-- Recipe Details Modal -->
+    <div id="recipeModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModaBtn">&times;</button>
+
+            <!-- Recipe Header -->
+            <div class="modal-header">
+                <img id="modalRecipeImage" src="" alt="Recipe" class="modal-image">
+                <div class="recipe-info-header">
+                    <h2 id="modalRecipeTitle"></h2>
+                    <div class="recipe-meta">
+                        <span class="meta-item">⏱️ <strong id="modalCookTime"></strong></span>
+                        <span class="meta-item">👥 Servings: <strong id="modalServings"></strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe Tabs Navigation -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="ingredients">Ingredients</button>
+                <button class="tab-btn" data-tab="instructions">Instructions</button>
+            </div>
+
+            <!-- Ingredients Tab -->
+            <div id="ingredients" class="tab-content active">
+                <ul id="ingredientsList" class="ingredients-list">
+                    <!-- Ingredients will be inserted here -->
+                </ul>
+            </div>
+
+            <!-- Instructions Tab -->
+            <div id="instructions" class="tab-content">
+                <div id="instructionsText" class="instructions-text">
+                    <!-- Instructions will be inserted here -->
+                </div>
+            </div>
+
+            <!-- View Original Link -->
+            <div class="modal-footer">
+                <a id="sourceLink" href="#" target="_blank" class="source-link">
+                    View Original Recipe
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
